@@ -1,7 +1,7 @@
-const Note = require("../model/Note");
+import Note from "../model/Note.js";
 
 // Create Note
-exports.createNote = async (req, res) => {
+export const createNote = async (req, res) => {
   try {
     const note = await Note.create(req.body);
     res.status(201).json(note);
@@ -11,7 +11,7 @@ exports.createNote = async (req, res) => {
 };
 
 // Get All Notes
-exports.getNotes = async (req, res) => {
+export const getNotes = async (req, res) => {
   try {
     const notes = await Note.find();
     res.json(notes);
@@ -21,7 +21,7 @@ exports.getNotes = async (req, res) => {
 };
 
 // Get Note By ID
-exports.getNoteById = async (req, res) => {
+export const getNoteById = async (req, res) => {
   try {
     const note = await Note.findById(req.params.id);
 
@@ -36,7 +36,7 @@ exports.getNoteById = async (req, res) => {
 };
 
 // Update Note
-exports.updateNote = async (req, res) => {
+export const updateNote = async (req, res) => {
   try {
     const note = await Note.findByIdAndUpdate(
       req.params.id,
@@ -55,7 +55,7 @@ exports.updateNote = async (req, res) => {
 };
 
 // Delete Note
-exports.deleteNote = async (req, res) => {
+export const deleteNote = async (req, res) => {
   try {
     const note = await Note.findByIdAndDelete(req.params.id);
 
