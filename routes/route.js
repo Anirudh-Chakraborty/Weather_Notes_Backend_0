@@ -1,11 +1,12 @@
-const express = require("express");
+import express from "express";
+import { createNote, getNotes, getNoteById, updateNote, deleteNote } from "../controller/noteController.js";
+
 const router = express.Router();
-const noteController = require("../controller/noteController");
 
-router.post("/", noteController.createNote);
-router.get("/", noteController.getNotes);
-router.get("/:id", noteController.getNoteById);
-router.put("/:id", noteController.updateNote);
-router.delete("/:id", noteController.deleteNote);
+router.post("/", createNote);
+router.get("/", getNotes);
+router.get("/:id", getNoteById);
+router.put("/:id", updateNote);
+router.delete("/:id", deleteNote);
 
-module.exports = router;
+export default router;
