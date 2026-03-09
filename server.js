@@ -4,7 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import noteRoutes from "./routes/route.js";
-//import weatherRoutes from "./routes/weatherRoute.js";
+import weatherRoutes from "./routes/weatherRoute.js";
 
 dotenv.config();
 const app = express();
@@ -17,9 +17,9 @@ app.get("/", (req, res) => {
   res.send("API Running...");
 });
 
-app.use("/notes", noteRoutes);
+app.use("/api/notes", noteRoutes);
 
-//app.use("/weather", weatherRoutes);
+app.use("/api/weather", weatherRoutes);
 
 app.listen(8000, () => {
   console.log("Server running on port 8000");

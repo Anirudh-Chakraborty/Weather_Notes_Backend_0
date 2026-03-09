@@ -1,7 +1,8 @@
-const express = require("express");
+import express from "express";
+import { getWeather } from "../controller/weatherController.js";
+
 const router = express.Router();
-const { getWeather } = require("../controller/weatherController");
 
 router.get("/", getWeather);
 
-module.exports = router;
+export default router;
